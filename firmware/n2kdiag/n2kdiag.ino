@@ -17,7 +17,7 @@
 #include "web_assets.h"
 
 // ---------------- Configuración ----------------
-#define FW_VERSION   "1.14"
+#define FW_VERSION   "1.15"
 #define CAN_TX_PIN   GPIO_NUM_5
 #define CAN_RX_PIN   GPIO_NUM_4
 #define VSENSE_PIN   34            // divisor 100k / 20k desde NET-S (+12 V)
@@ -513,6 +513,9 @@ void sendAsset(const uint8_t* data, size_t len, const char* type, bool cache, bo
   // golpe se cortaba si la Wi-Fi del iPhone se atascaba un momento.
   server.setContentLength(len);
   server.send(200, type, "");
+  // HEAD = el navegador solo pregunta si existe (el iPhone lo hace con el icono):
+  // se responde solo la cabecera. Si se envía el archivo, deja de leer y se atasca.
+  if (server.method() == HTTP_HEAD) { Serial.printf("[web] HEAD %s\n", server.uri().c_str()); return; }
   WiFiClient c = server.client();
   size_t off = 0;
   uint32_t t0 = millis(), lastOk = t0;
