@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Esquema de conexiones · PoweryMax Nmea2000 Diagnostic</title>
+<style>
+  @page { size: A4 landscape; margin: 10mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 10pt/1.4 -apple-system, "Helvetica Neue", Arial, sans-serif; color: #18181b; }
+  header { background: #141416; color: #fff; padding: 9px 16px; border-bottom: 3px solid #e1252d; border-radius: 6px 6px 0 0; display: flex; justify-content: space-between; align-items: baseline; }
+  header h1 { margin: 0; font-size: 15pt; }
+  header span { color: #a0a0a8; font-size: 9pt; letter-spacing: 1.5px; text-transform: uppercase; }
+  header span b { color: #e1252d; }
+  .page { page-break-after: always; }
+  .warn { display: flex; gap: 10px; margin: 8px 0 0; }
+  .warn div { flex: 1; background: #fdecec; border-left: 4px solid #e1252d; padding: 6px 9px; border-radius: 0 5px 5px 0; font-size: 8.8pt; }
+  .warn b { color: #b3141c; }
+  table { width: 100%; border-collapse: collapse; font-size: 9.2pt; margin-top: 6px; }
+  th { background: #141416; color: #fff; text-align: left; padding: 5px 7px; }
+  td { padding: 5px 7px; border-bottom: 1px solid #e2e2e6; vertical-align: top; }
+  tr:nth-child(even) td { background: #f7f7f9; }
+  .dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; vertical-align: -1px; margin-right: 5px; border: 1px solid #0004; }
+  h2 { font-size: 12pt; margin: 10px 0 2px; }
+  .cols { display: flex; gap: 16px; }
+  .cols > div { flex: 1; }
+  ol { margin: 4px 0 0 18px; padding: 0; } li { margin: 3px 0; }
+  .small { font-size: 8pt; color: #5d5d66; }
+</style>
+</head>
+<body>
+
+<!-- ======================= Página 1: esquema ======================= -->
+<div class="page">
+<header><h1>Esquema de conexiones</h1><span>PoweryMax · Nmea2000 <b>Diagnostic</b></span></header>
+
+<svg viewBox="0 0 1100 545" width="100%" font-family="Arial, Helvetica, sans-serif" font-size="13">
+  <!-- Cable NMEA 2000 -->
+  <rect x="20" y="40" width="180" height="290" rx="10" fill="#f4f4f6" stroke="#9b9ca3"/>
+  <text x="110" y="64" text-anchor="middle" font-weight="bold" font-size="14">Cable NMEA 2000</text>
+  <text x="110" y="80" text-anchor="middle" fill="#5d5d66" font-size="10.5">Micro-C macho → a una T</text>
+  <text x="36" y="114">Rojo  +12 V</text><circle cx="185" cy="110" r="8" fill="#e53935"/>
+  <text x="36" y="169">Negro  GND</text><circle cx="185" cy="165" r="8" fill="#151517"/>
+  <text x="36" y="234">Blanco  CAN-H</text><circle cx="185" cy="230" r="8" fill="#fff" stroke="#555"/>
+  <text x="36" y="289">Azul  CAN-L</text><circle cx="185" cy="285" r="8" fill="#1e88e5"/>
+  <text x="36" y="318" fill="#5d5d66" font-size="11.5">Malla: sin conectar</text>
+
+  <!-- Fusible y Wagos A/B -->
+  <line x1="193" y1="110" x2="230" y2="110" stroke="#e53935" stroke-width="4"/>
+  <rect x="230" y="96" width="74" height="28" rx="5" fill="#fff3cd" stroke="#d68000"/>
+  <text x="267" y="115" text-anchor="middle" font-weight="bold" font-size="12">Fusible 1 A</text>
+  <line x1="304" y1="110" x2="330" y2="110" stroke="#e53935" stroke-width="4"/>
+  <rect x="330" y="90" width="100" height="40" rx="6" fill="#ffe0b2" stroke="#e08a00"/>
+  <text x="380" y="108" text-anchor="middle" font-weight="bold">WAGO A</text><text x="380" y="123" text-anchor="middle" font-size="11">+12 V</text>
+  <line x1="193" y1="165" x2="330" y2="165" stroke="#151517" stroke-width="4"/>
+  <rect x="330" y="145" width="100" height="40" rx="6" fill="#ffe0b2" stroke="#e08a00"/>
+  <text x="380" y="163" text-anchor="middle" font-weight="bold">WAGO B</text><text x="380" y="178" text-anchor="middle" font-size="11">GND</text>
+
+  <!-- Divisor -->
+  <rect x="470" y="50" width="300" height="190" rx="10" fill="#fafafb" stroke="#c9c9cf" stroke-dasharray="5 4"/>
+  <text x="620" y="70" text-anchor="middle" font-weight="bold">Medida de tensión</text>
+  <line x1="430" y1="110" x2="495" y2="110" stroke="#e53935" stroke-width="3"/>
+  <rect x="495" y="98" width="62" height="24" rx="4" fill="#fff" stroke="#18181b" stroke-width="1.5"/><text x="526" y="115" text-anchor="middle" font-weight="bold">100 kΩ</text>
+  <line x1="557" y1="110" x2="600" y2="110" stroke="#18181b" stroke-width="2.5"/>
+  <rect x="600" y="92" width="56" height="36" rx="6" fill="#ffe0b2" stroke="#e08a00"/><text x="628" y="108" text-anchor="middle" font-weight="bold" font-size="11">WAGO</text><text x="628" y="122" text-anchor="middle" font-weight="bold" font-size="11">C</text>
+  <line x1="610" y1="128" x2="610" y2="150" stroke="#18181b" stroke-width="2.5"/><line x1="530" y1="150" x2="700" y2="150" stroke="#18181b" stroke-width="2.5"/>
+  <line x1="530" y1="150" x2="530" y2="162" stroke="#18181b" stroke-width="2.5"/><line x1="700" y1="150" x2="700" y2="162" stroke="#18181b" stroke-width="2.5"/>
+  <rect x="499" y="162" width="62" height="24" rx="4" fill="#fff" stroke="#18181b" stroke-width="1.5"/><text x="530" y="179" text-anchor="middle" font-weight="bold">100 nF</text>
+  <rect x="669" y="162" width="62" height="24" rx="4" fill="#fff" stroke="#18181b" stroke-width="1.5"/><text x="700" y="179" text-anchor="middle" font-weight="bold">20 kΩ</text>
+  <line x1="530" y1="186" x2="530" y2="203" stroke="#151517" stroke-width="2.5"/><line x1="700" y1="186" x2="700" y2="203" stroke="#151517" stroke-width="2.5"/>
+  <rect x="497.2" y="204" width="65.6" height="22" rx="11" fill="#ffe0b2" stroke="#e08a00"/><text x="530" y="219" text-anchor="middle" font-size="11" font-weight="bold">a WAGO B</text><rect x="667.2" y="204" width="65.6" height="22" rx="11" fill="#ffe0b2" stroke="#e08a00"/><text x="700" y="219" text-anchor="middle" font-size="11" font-weight="bold">a WAGO B</text>
+  <path d="M 656 110 L 860 110 L 860 150 L 880 150" fill="none" stroke="#7b1fa2" stroke-width="3"/>
+  <text x="700" y="102" font-size="11" fill="#7b1fa2" font-weight="bold">Wago C → D34</text>
+
+  <!-- ESP32 -->
+  <rect x="880" y="40" width="200" height="290" rx="12" fill="#1c1c1f"/>
+  <text x="980" y="68" text-anchor="middle" fill="#fff" font-weight="bold" font-size="15">ESP32</text>
+  <text x="980" y="85" text-anchor="middle" fill="#a0a0a8" font-size="10.5">ELEGOO DevKit V1</text>
+  <g fill="#fff" font-size="12.5">
+    <circle cx="880" cy="150" r="6" fill="#7b1fa2"/><text x="894" y="154">D34</text>
+    <circle cx="880" cy="195" r="6" fill="#00897b"/><text x="894" y="199">D5</text>
+    <circle cx="880" cy="235" r="6" fill="#43a047"/><text x="894" y="239">D4</text>
+    <circle cx="880" cy="275" r="6" fill="#e53935"/><text x="894" y="279">3V3</text>
+    <circle cx="880" cy="310" r="6" fill="#9b9ca3"/><text x="894" y="314">GND</text>
+  </g>
+  <rect x="950" y="322" width="60" height="18" rx="4" fill="#9b9ca3"/><text x="980" y="335" text-anchor="middle" font-size="10.5" font-weight="bold">USB-C</text>
+
+  <!-- SN65HVD230 -->
+  <rect x="560" y="290" width="200" height="175" rx="10" fill="#1565c0"/>
+  <text x="660" y="313" text-anchor="middle" fill="#fff" font-weight="bold" font-size="14">SN65HVD230</text>
+  <g fill="#fff" font-size="12">
+    <text x="575" y="354">CANH</text><circle cx="560" cy="350" r="6" fill="#fff" stroke="#555"/>
+    <text x="575" y="404">CANL</text><circle cx="560" cy="400" r="6" fill="#1e88e5"/>
+    <text x="745" y="334" text-anchor="end">CAN TX</text><circle cx="760" cy="330" r="5" fill="#00897b"/>
+    <text x="745" y="364" text-anchor="end">CAN RX</text><circle cx="760" cy="360" r="5" fill="#43a047"/>
+    <text x="745" y="394" text-anchor="end">3.3V</text><circle cx="760" cy="390" r="5" fill="#e53935"/>
+    <text x="745" y="424" text-anchor="end">GND</text><circle cx="760" cy="420" r="5" fill="#9b9ca3"/>
+  </g>
+  <circle cx="580" cy="447" r="9" fill="#e1252d"/><text x="580" y="451" text-anchor="middle" fill="#fff" font-weight="bold" font-size="12">!</text>
+  <text x="594" y="451" fill="#fff" font-size="11" font-weight="bold">Quitar resistencia «121»</text>
+  <path d="M 765 330 L 800 330 L 800 195 L 874 195" fill="none" stroke="#00897b" stroke-width="3"/>
+  <path d="M 765 360 L 815 360 L 815 235 L 874 235" fill="none" stroke="#43a047" stroke-width="3"/>
+  <path d="M 765 390 L 830 390 L 830 275 L 874 275" fill="none" stroke="#e53935" stroke-width="3" stroke-dasharray="7 3"/>
+  <path d="M 765 420 L 845 420 L 845 310 L 874 310" fill="none" stroke="#9b9ca3" stroke-width="3"/>
+  <line x1="845" y1="420" x2="845" y2="448" stroke="#151517" stroke-width="2.5"/><rect x="805.0" y="449" width="80.0" height="22" rx="11" fill="#ffe0b2" stroke="#e08a00"/><text x="845" y="464" text-anchor="middle" font-size="11" font-weight="bold">y a WAGO B</text>
+
+  <!-- CAN-H / CAN-L -->
+  <path d="M 193 230 L 255 230 L 255 350 L 554 350" fill="none" stroke="#8d8d8d" stroke-width="5"/>
+  <path d="M 193 230 L 255 230 L 255 350 L 554 350" fill="none" stroke="#ffffff" stroke-width="2.5"/>
+  <path d="M 193 285 L 235 285 L 235 400 L 554 400" fill="none" stroke="#1e88e5" stroke-width="4"/>
+  <text x="400" y="342" font-size="11" fill="#5d5d66">blanco → borne CANH</text>
+  <text x="400" y="392" font-size="11" fill="#5d5d66">azul → borne CANL</text>
+
+  <!-- Convertidor -->
+  <rect x="290" y="440" width="200" height="85" rx="10" fill="#f4f4f6" stroke="#9b9ca3"/>
+  <text x="390" y="462" text-anchor="middle" font-weight="bold">Convertidor MEIRIYFA</text>
+  <text x="390" y="477" text-anchor="middle" font-size="10.5" fill="#5d5d66">8–23 V → USB-C 5 V</text>
+  <text x="305" y="503" font-size="12" font-weight="bold">IN+</text><rect x="342.2" y="488" width="65.6" height="22" rx="11" fill="#ffe0b2" stroke="#e08a00"/><text x="375" y="503" text-anchor="middle" font-size="11" font-weight="bold">a WAGO A</text>
+  <text x="305" y="519" font-size="12" font-weight="bold">IN−</text>
+  <text x="335" y="519" font-size="11">→ WAGO B</text>
+  <text x="482" y="503" font-size="11" text-anchor="end" font-weight="bold">USB-C</text>
+  <path d="M 490 497 L 980 497 L 980 340" fill="none" stroke="#18181b" stroke-width="4"/>
+  <text x="560" y="515" font-size="11" fill="#5d5d66">cable USB-C del convertidor → USB-C del ESP32 (alimentación)</text>
+</svg>
+
+<div class="warn">
+  <div><b>Nunca</b> conectes el SN65 a 5 V: solo al pin <b>3V3</b> del ESP32.</div>
+  <div><b>Nunca</b> a la vez el cable USB del ordenador y el convertidor: o uno o el otro.</div>
+  <div>Quita la resistencia <b>«121»</b> del SN65 (medía 118 Ω entre CANH y CANL): la red ya tiene sus dos terminadores.</div>
+  <div>La <b>malla</b> del cable NMEA 2000 no se conecta: córtala y aíslala.</div>
+</div>
+</div>
+
+<!-- ======================= Página 2: tabla paso a paso ======================= -->
+<header><h1>Conexiones paso a paso</h1><span>PoweryMax · Nmea2000 <b>Diagnostic</b></span></header>
+<div class="cols">
+<div>
+<table>
+  <tr><th style="width:4%">#</th><th style="width:38%">Desde</th><th style="width:30%">Hasta</th><th>Nota</th></tr>
+  <tr><td>1</td><td><span class="dot" style="background:#e53935"></span>Cable NMEA <b>rojo</b> (+12 V)</td><td>Fusible 1 A → <b>Wago A</b></td><td>El fusible lo más cerca del cable</td></tr>
+  <tr><td>2</td><td><span class="dot" style="background:#151517"></span>Cable NMEA <b>negro</b> (GND)</td><td><b>Wago B</b></td><td>Negativo común</td></tr>
+  <tr><td>3</td><td><span class="dot" style="background:#fff"></span>Cable NMEA <b>blanco</b> (CAN-H)</td><td>Borne <b>CANH</b> del SN65</td><td>Borne de tornillo</td></tr>
+  <tr><td>4</td><td><span class="dot" style="background:#1e88e5"></span>Cable NMEA <b>azul</b> (CAN-L)</td><td>Borne <b>CANL</b> del SN65</td><td>Borne de tornillo</td></tr>
+  <tr><td>5</td><td>Malla del cable NMEA</td><td>—</td><td>Sin conectar, aislada</td></tr>
+  <tr><td>6</td><td>Wago A (+12 V)</td><td>Convertidor <b>IN+</b></td><td></td></tr>
+  <tr><td>7</td><td>Wago B (GND)</td><td>Convertidor <b>IN−</b></td><td></td></tr>
+  <tr><td>8</td><td>Convertidor <b>USB-C</b></td><td>USB-C del <b>ESP32</b></td><td>Alimenta el ESP32</td></tr>
+  <tr><td>9</td><td>Wago A (+12 V)</td><td>Resistencia <b>100 kΩ</b> → <b>Wago C</b></td><td>Divisor de tensión</td></tr>
+  <tr><td>10</td><td>Wago C</td><td>Resistencia <b>20 kΩ</b> → <b>Wago B</b></td><td></td></tr>
+  <tr><td>11</td><td>Wago C</td><td>Condensador <b>100 nF</b> → <b>Wago B</b></td><td>Sin polaridad</td></tr>
+  <tr><td>12</td><td>Wago C</td><td>ESP32 <b>D34</b></td><td>Lectura de tensión</td></tr>
+</table>
+</div>
+<div>
+<table>
+  <tr><th style="width:4%">#</th><th style="width:38%">Desde</th><th style="width:30%">Hasta</th><th>Nota</th></tr>
+  <tr><td>13</td><td>SN65 <b>CAN TX</b></td><td>ESP32 <b>D5</b></td><td></td></tr>
+  <tr><td>14</td><td>SN65 <b>CAN RX</b></td><td>ESP32 <b>D4</b></td><td></td></tr>
+  <tr><td>15</td><td>SN65 <b>3.3V</b></td><td>ESP32 <b>3V3</b></td><td><b>Nunca a 5 V / VIN</b></td></tr>
+  <tr><td>16</td><td>SN65 <b>GND</b></td><td>ESP32 <b>GND</b></td><td></td></tr>
+  <tr><td>17</td><td>ESP32 <b>GND</b></td><td><b>Wago B</b></td><td>Masa común con la red: sin ella el CAN y la medida de tensión no funcionan bien</td></tr>
+</table>
+
+<h2>Antes de conectarlo al barco</h2>
+<ol>
+  <li>Quita la resistencia «121» del SN65 y comprueba con el polímetro: entre CANH y CANL ya no debe marcar 118 Ω.</li>
+  <li>Revisa con el polímetro que Wago A (+12 V) y Wago B (GND) <b>no</b> están en corto.</li>
+  <li>Desconecta el cable USB del ordenador.</li>
+  <li>Conecta el cable NMEA a una T libre de la red con la red apagada; luego enciéndela.</li>
+  <li>En el iPhone: Wi-Fi <b>PoweryMax Nmea2000 Diagnostic</b> (clave <b>nmea2000</b>) → <b>http://192.168.4.1</b>. Debe salir «Red detectada» y la tensión de la red.</li>
+</ol>
+
+<h2>Material</h2>
+<p class="small">ESP32 ELEGOO DevKit V1 · placa SN65HVD230 · convertidor MEIRIYFA 8–23 V → USB-C · fusible 1 A con portafusibles · resistencias 100 kΩ y 20 kΩ · condensador cerámico 100 nF · 3 Wago 221 · cables dupont hembra-hembra · cable NMEA 2000 Micro-C macho (o una derivación cortada).</p>
+</div>
+</div>
+
+</body>
+</html>
