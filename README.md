@@ -1,5 +1,7 @@
 # PoweryMax Nmea2000 Diagnostic (ESP32)
 
+> **Empieza por `docs/Traspaso_PoweryMax_N2K.pdf`**: qué es el proyecto, en qué punto está y cómo continuarlo. Detalle técnico completo en `CLAUDE.md`.
+
 Herramienta de taller que se conecta a una red NMEA 2000, la analiza y genera un informe PDF con lo que falla y qué hay que cambiar. Se maneja desde el iPhone (Safari) o desde cualquier ordenador, a través de la Wi-Fi que crea el propio aparato.
 
 - Wi-Fi: `PoweryMax Nmea2000 Diagnostic` · clave `nmea2000`

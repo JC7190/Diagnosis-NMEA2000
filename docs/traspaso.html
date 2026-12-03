@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Traspaso del proyecto · PoweryMax Nmea2000 Diagnostic</title>
+<style>
+  @page { size: A4; margin: 15mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 10pt/1.5 -apple-system, "Helvetica Neue", Arial, sans-serif; color: #18181b; }
+  header { background: #141416; color: #fff; padding: 14px 18px 12px; border-bottom: 3px solid #e1252d; border-radius: 6px 6px 0 0; }
+  header .t { font-size: 9pt; letter-spacing: 2.4px; text-transform: uppercase; color: #a0a0a8; } header .t b { color: #e1252d; }
+  header h1 { margin: 4px 0 2px; font-size: 19pt; } header p { margin: 0; color: #cfcfd4; font-size: 9.5pt; }
+  h2 { font-size: 13pt; margin: 18px 0 6px; padding-bottom: 3px; border-bottom: 2px solid #e1252d; display: inline-block; }
+  h3 { font-size: 10.5pt; margin: 10px 0 3px; }
+  h2, h3 { page-break-after: avoid; break-after: avoid; }
+  p { margin: 5px 0; } ul, ol { margin: 4px 0 4px 18px; padding: 0; } li { margin: 2px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 9pt; margin: 6px 0 8px; page-break-inside: avoid; }
+  th { background: #141416; color: #fff; text-align: left; padding: 5px 7px; } td { padding: 5px 7px; border-bottom: 1px solid #e2e2e6; vertical-align: top; }
+  tr:nth-child(even) td { background: #f7f7f9; }
+  code, pre { font-family: Menlo, Consolas, monospace; font-size: 8.5pt; } code { background: #efeff2; padding: 0 3px; border-radius: 3px; }
+  pre { background: #141416; color: #e9e9ee; padding: 8px 10px; border-radius: 6px; white-space: pre-wrap; margin: 5px 0; page-break-inside: avoid; }
+  .box { background: #f5f5f7; border-left: 3px solid #e1252d; padding: 7px 11px; margin: 8px 0; border-radius: 0 6px 6px 0; page-break-inside: avoid; }
+  .warn { border-left-color: #d68000; background: #fff8e6; }
+  .sec { page-break-inside: avoid; }
+</style>
+</head>
+<body>
+<header>
+  <div class="t">Nmea2000 <b>Diagnostic</b></div>
+  <h1>Traspaso del proyecto</h1>
+  <p>Qué es, para qué sirve, en qué punto está y cómo continuarlo · Firmware v1.15 · Diciembre 2026</p>
+</header>
+
+<h2>1. Qué es y para qué sirve</h2>
+<p><b>PoweryMax Nmea2000 Diagnostic</b> es una herramienta de taller para <b>diagnosticar redes NMEA 2000</b> de barcos (pantallas Lowrance/Simrad, motores eléctricos Ghost/Recon, sondas, GPS, motores, baterías…) y generar un <b>informe PDF</b> que diga en lenguaje claro <b>qué falla y qué hay que cambiar</b>.</p>
+<ul>
+  <li>Es una cajita (ESP32 + transceptor CAN) que se conecta a una <b>T de la red</b> NMEA 2000 y se alimenta de ella (12 V).</li>
+  <li>Crea su propia Wi-Fi. Desde el móvil (iPhone o Android) se abre una página web servida por el propio aparato: <b>no hay que instalar nada ni hace falta internet</b>.</li>
+  <li>El técnico o el cliente pulsa «Iniciar diagnóstico», responde 1–2 preguntas sencillas (medida de terminadores con polímetro y, si hace falta, si el transductor está en el agua) y descarga el PDF.</li>
+  <li>Objetivo: que lo pueda usar alguien no experto, sin falsos positivos y sin que se escapen averías.</li>
+</ul>
+
+<h2>2. Estado actual</h2>
+<table>
+  <tr><th style="width:32%">Parte</th><th>Estado</th></tr>
+  <tr><td>Firmware ESP32</td><td><b>v1.15</b>, compila (64 % del espacio). Grabado y probado en el ESP32 de Javi <b>sin red NMEA conectada</b>: arranca, Wi-Fi, web, PDF y actualización funcionan.</td></tr>
+  <tr><td>App web + diagnóstico + PDF</td><td>Completa. Probada con un simulador de redes (averías, red sana, red de 120 equipos con ruido) y con un iPhone simulado. Pruebas automáticas en verde.</td></tr>
+  <tr><td><b>Prueba en un barco real</b></td><td><b>Pendiente.</b> Es el siguiente paso importante.</td></tr>
+  <tr><td>Montaje del hardware</td><td>Pendiente de montar en la caja. Ver <i>Esquema_conexiones_PoweryMax.pdf</i>.</td></tr>
+</table>
+
+<div class="sec"><h2>3. Qué hay en el paquete</h2>
+<table>
+  <tr><th style="width:34%">Carpeta / archivo</th><th>Qué es</th></tr>
+  <tr><td><code>release/Diagnostico_N2K_firmware.bin</code></td><td>Firmware completo v1.15. Se graba <b>por USB en la dirección 0x0</b> (primera vez).</td></tr>
+  <tr><td><code>release/Diagnostico_N2K_actualizacion_v1.15.bin</code></td><td>Solo la app, para <b>actualizar por Wi-Fi</b> desde <code>http://192.168.4.1/update</code>.</td></tr>
+  <tr><td><code>docs/Esquema_conexiones_PoweryMax.pdf</code></td><td>Cómo cablear todo, paso a paso (17 conexiones).</td></tr>
+  <tr><td><code>docs/Mejoras_hardware_PoweryMax.pdf</code></td><td>Mejoras opcionales de hardware estudiadas (no montadas).</td></tr>
+  <tr><td><code>CLAUDE.md</code></td><td>Documento técnico completo y el historial de cambios de cada versión. <b>Leer primero</b> si se continúa con Claude Code (también contiene las normas de trabajo de Javi).</td></tr>
+  <tr><td><code>firmware/n2kdiag/</code></td><td>Código del ESP32 (Arduino). <code>n2k_core.*</code> es el análisis de la red y compila también en PC.</td></tr>
+  <tr><td><code>web/</code></td><td>App (pantallas), motor de diagnóstico (<code>analyze.js</code>), PDF (<code>report.js</code>), umbrales (<code>config.js</code>), marca y logo (<code>brand/</code>).</td></tr>
+  <tr><td><code>tools/</code></td><td><code>build_web.py</code> empaqueta la web dentro del firmware. <code>gen_data.py</code> regenera tablas desde CANboat.</td></tr>
+  <tr><td><code>test/</code></td><td>Simulador de redes, pruebas automáticas, servidor de prueba y prueba de la app con Playwright.</td></tr>
+  <tr><td><code>licencias/</code></td><td>Créditos y licencias de terceros (CANboat Apache-2.0, jsPDF MIT).</td></tr>
+</table>
+</div>
+<p>El código también está en GitHub: repositorio <b>jc7190/Diagnosis-NMEA2000</b>, rama <b>claude/laughing-curie-6v2l9x</b> (pedir acceso a Javi).</p>
+
+<div class="sec">
+<h2>4. Hardware (ya comprado, no cambiar)</h2>
+<table>
+  <tr><th style="width:28%">Pieza</th><th>Modelo / conexión</th></tr>
+  <tr><td>Placa</td><td>ELEGOO ESP32 DevKit V1, 30 pines, USB-C</td></tr>
+  <tr><td>Transceptor CAN</td><td>SN65HVD230 (placa azul). <b>Quitar su resistencia de 120 Ω «121»</b>. CAN TX → GPIO5, CAN RX → GPIO4, 3.3V → 3V3 (nunca 5 V)</td></tr>
+  <tr><td>Medida de tensión</td><td>Divisor 100 kΩ (a +12 V) / 20 kΩ (a GND) + 100 nF → GPIO34</td></tr>
+  <tr><td>Alimentación</td><td>Convertidor MEIRIYFA 8–23 V → USB-C 5 V al USB-C del ESP32 (nunca a la vez que el USB del ordenador)</td></tr>
+  <tr><td>Cable NMEA 2000</td><td>Rojo +12 V (fusible 1 A), negro GND, blanco CAN-H, azul CAN-L, malla sin conectar. GND del ESP32 unido al GND de la red.</td></tr>
+</table>
+</div>
+
+<div class="sec">
+<h2>5. Cómo se usa (cliente)</h2>
+<ol>
+  <li>Conectar el aparato a una T de la red NMEA 2000 (se enciende solo).</li>
+  <li>En el móvil: Wi-Fi <b>PoweryMax Nmea2000 Diagnostic</b>, clave <b>nmea2000</b>. Si avisa de «sin internet», mantener la conexión; si no carga, apagar los datos móviles.</li>
+  <li>Abrir <b>http://192.168.4.1</b> en Safari/Chrome.</li>
+  <li>«Iniciar diagnóstico completo» → «Empezar» → responder las preguntas → «Descargar PDF» (queda en Archivos › Descargas).</li>
+</ol>
+</div>
+
+<div class="sec">
+<h2>6. Cómo grabar y actualizar el firmware</h2>
+<h3>Primera vez (por USB, sin instalar nada)</h3>
+<p>Chrome → <code>https://espressif.github.io/esptool-js/</code> → Connect (si no conecta, mantener BOOT) → Erase Flash → dirección <b>0x0</b>, archivo <code>Diagnostico_N2K_firmware.bin</code> → Program.</p>
+<h3>Desde un Mac por Terminal</h3>
+<pre>esptool --chip esp32 --port /dev/cu.usbserial-0001 erase-flash
+esptool --chip esp32 --port /dev/cu.usbserial-0001 --baud 921600 write-flash 0x0 Diagnostico_N2K_firmware.bin</pre>
+<h3>Actualizaciones (por Wi-Fi)</h3>
+<p>Conectado a la Wi-Fi del aparato → <code>http://192.168.4.1/update</code> → elegir <code>Diagnostico_N2K_actualizacion_vX.Y.bin</code>. Si el firmware nuevo falla en los primeros 30 s, vuelve solo al anterior.</p>
+</div>
+
+<div class="sec">
+<h2>7. Cómo compilar (para seguir desarrollando)</h2>
+<pre>python3 tools/build_web.py        # siempre que cambie algo en web/
+arduino-cli compile -b esp32:esp32:esp32:PartitionScheme=min_spiffs \
+  --output-dir build firmware/n2kdiag
+# build/n2kdiag.ino.merged.bin → grabar en 0x0   ·   build/n2kdiag.ino.bin → OTA</pre>
+<ul>
+  <li>Core <b>esp32 3.3.x</b> (usado: 3.3.13), placa <i>ESP32 Dev Module</i>, partición <b>min_spiffs</b>.</li>
+  <li>Los prototipos de funciones del <code>.ino</code> están declarados a mano (se compiló sin ctags). Si se mueven funciones, mantenerlos.</li>
+  <li>Subir <code>FW_VERSION</code> en <code>n2kdiag.ino</code> en cada versión y generar los dos <code>.bin</code> con los nombres de <code>release/</code>.</li>
+</ul>
+<h3>Pruebas en el ordenador</h3>
+<pre>cd test
+node run_tests.js                  # simulador + diagnóstico (3 redes simuladas)
+python3 mock_server.py 8765        # app en http://127.0.0.1:8765
+node ui_test.js carpeta_salida     # recorre la app como un iPhone (Playwright)</pre>
+<p>Por USB (115200 baudios) el aparato escribe cada 5 s su estado: <code>[estado] … heap=… can=…</code>, cada petición web <code>[web] pide …</code> y los móviles conectados <code>[wifi] cliente … ip=…</code>.</p>
+</div>
+
+<div class="sec">
+<h2>8. Decisiones ya tomadas (no cambiar sin hablar con Javi)</h2>
+<ul>
+  <li>Todo en <b>español</b>; marca <b>PoweryMax</b> (negro <code>#0A0A0B</code>, gris <code>#9B9CA3</code>, rojo <code>#E1252D</code>); colores de estado verde/ámbar/rojo.</li>
+  <li>Se usan las tablas de <b>CANboat</b> (más fabricantes y mensajes), con su aviso de licencia.</li>
+  <li>La lectura del contenido de los mensajes (motor, batería, GPS, sonda) se deja como está, marcada como «interpretación propia».</li>
+  <li>Hardware actual sin cambios. Las mejoras de hardware son solo propuestas.</li>
+  <li>Al arrancar el aparato <b>solo escucha</b>; solo transmite durante una prueba «Completa». En «Solo escuchar» no transmite nunca.</li>
+  <li>Términos para el usuario: «troncal» (no backbone), «datos en tráfico» (no tramas).</li>
+  <li>Umbrales del diagnóstico centralizados en <code>web/config.js</code>, con su fuente.</li>
+</ul>
+</div>
+
+<div class="sec">
+<h2>9. Pendiente</h2>
+<table>
+  <tr><th style="width:5%">#</th><th>Tarea</th></tr>
+  <tr><td>1</td><td><b>Montar el hardware</b> en la caja según el esquema y quitar la resistencia «121» del SN65.</td></tr>
+  <tr><td>2</td><td><b>Primera prueba en un barco real</b>: comprobar que detecta los equipos, que la tensión medida coincide con el polímetro y guardar la captura CSV.</td></tr>
+  <tr><td>3</td><td>Con esa captura, verificar que la lectura de motor, batería, GPS y sonda coincide con lo que marca la pantalla del barco.</td></tr>
+  <tr><td>4</td><td><b>Icono en la pantalla de inicio del iPhone:</b> el aparato entrega el icono correctamente, pero el iPhone sigue poniendo una «P». Sin resolver; la solución segura sería una app propia (iOS/Android).</td></tr>
+  <tr><td>5</td><td>Probar en un móvil <b>Android</b> (nunca probado).</td></tr>
+  <tr><td>6</td><td>Opcionales propuestos: pegatina con QR para conectar a la Wi-Fi sin escribir la clave; app propia que conecte sola; mejoras de hardware (ADS1115 para medir niveles del bus, probador de terminadores).</td></tr>
+</table>
+</div>
+
+<div class="box warn"><b>Ojo con la memoria del ESP32:</b> con el iPhone conectado quedan ~60 KB libres. En la v1.6 se añadió un búfer grande y la red CAN y la web dejaron de funcionar. Antes de añadir nada que reserve memoria, medirla en el registro USB (<code>heap=</code>).</div>
+
+</body>
+</html>
